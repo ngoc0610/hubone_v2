@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Bot,
   Brain,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Database,
@@ -24,8 +25,10 @@ import {
   X,
   Zap
 } from "lucide-react";
-
-
+
+
+
+
 
 /* LOGO_ASSET_HELPER_START */
 type LogoCandidate = {
@@ -44,31 +47,41 @@ const LOGO_ASSET_BY_BRAND: Record<string, string> = {
   "heineken": "/assets/logos/heineken.svg?v=202605102029",
   "carlsberg": "/assets/logos/carlsberg.svg?v=202605102029",
   "suntory pepsico": "/assets/logos/pepsico.svg?v=202605102029",
-  "pepsico": "/assets/logos/pepsico.svg?v=202605102029",
+  // "pepsico": "/assets/logos/pepsico.svg?v=202605102029",
   "coca cola": "/assets/logos/cocacola.svg?v=202605102029",
   "cocacola": "/assets/logos/cocacola.svg?v=202605102029",
   "galderma": "/assets/logos/galderma.svg?v=202605102029",
-  "acecook": "/assets/logos/acecook.jpg?v=202605102029",
-  "vinamilk": "/assets/logos/vinamilk.png?v=202605102029",
-  "mondelez": "/assets/logos/mondelez.svg?v=202605102029",
+  "acecook": "/assets/logos/acecook.png?v=202605102029",
+  "vinamilk": "/assets/logos/vinamilk.svg?v=202605102029",
+  "mondelez": "/assets/logos/mondelez.png?v=202605102029",
   "abbott": "/assets/logos/abbott.svg?v=202605102029",
   "jti": "/assets/logos/jti.svg?v=202605102029",
   "pernord ricard": "/assets/logos/pernord ricard.png?v=202605102029",
   "toshiba": "/assets/logos/toshiba.png?v=202605102029",
   "aqua": "/assets/logos/aqua.png?v=202605102029",
   "tefal": "/assets/logos/tefal.png?v=202605102029",
-  "thp": "/assets/logos/thp.svg?v=202605102029"
+  "thp": "/assets/logos/thp.png?v=202605102029"
 };
 
 function getLogoScale(brandName: string): string {
   const name = normalizeBrandName(brandName);
-  if (name === "mondelez") return "scale(1.4)";
-  if (name === "unilever") return "scale(1.15)";
-  if (name === "loreal") return "scale(0.85)";
-  if (name === "vinamilk") return "scale(1.1)";
-  if (name === "acecook") return "scale(1.1)";
-  if (name === "marico") return "scale(0.95)";
-  return "scale(1)";
+  if (name === "aqua") return "scale(0.7)";
+  if (name === "samsung") return "scale(1)";
+  if (name === "lg") return "scale(0.6)";
+  if (name === "vinamilk") return "scale(1)";
+  if (name === "carlsberg") return "scale(1.9)";
+  if (name === "pernord ricard") return "scale(0.9)";
+  if (name === "coca cola") return "scale(0.8)";
+  if (name === "suntory pepsico") return "scale(0.9)";
+  if (name === "heineken") return "scale(2.1)";
+  if (name === "galderma") return "scale(0.9)";
+  if (name === "unilever") return "scale(1.7)";
+  if (name === "mondelez") return "scale(1.1)";
+  if (name === "loreal") return "scale(0.75)";
+  if (name === "acecook") return "scale(0.9)";
+  if (name === "marico") return "scale(1.5)";
+
+  return "scale(0.8)";
 }
 
 function normalizeBrandName(value?: string) {
@@ -126,7 +139,18 @@ type ServiceMeta = {
   prefix: string;
   previewTitles: string[];
 };
-
+type ClientChallenge = {
+  id: string;
+  serviceId: string;
+  statement: string;
+  shortLabel: string;
+  menuSubtitle: string;
+  fieldWorkflow: string;
+  dataCaptured: string;
+  dashboardOutput: string;
+  actionTriggered: string;
+  businessValue: string;
+};
 type PipelineStep = {
   id: string;
   title: string;
@@ -242,8 +266,7 @@ const SERVICE_CLIENTS: Record<string, ClientLogo[]> = {
   ],
   sales: [
     { name: "Heineken", logo: "/assets/logos/heineken.svg" },
-    { name: "Suntory PepsiCo", logo: "/assets/logos/suntory-pepsico.svg" },
-    { name: "PepsiCo", logo: "/assets/logos/pepsico.svg" }
+    { name: "Suntory PepsiCo", logo: "/assets/logos/suntory-pepsico.svg" }
   ],
   activation: [
     { name: "Abbott", logo: "/assets/logos/abbott.svg" },
@@ -266,9 +289,9 @@ const SERVICE_CLIENTS: Record<string, ClientLogo[]> = {
     { name: "Heineken", logo: "/assets/logos/heineken.svg" },
     { name: "Carlsberg", logo: "/assets/logos/carlsberg.svg" },
     { name: "Suntory PepsiCo", logo: "/assets/logos/suntory-pepsico.svg" },
-    
+
     { name: "Coca-Cola", logo: "/assets/logos/coca-cola.svg" },
-    { name: "THP Group", logo: "/assets/logos/thp-group.svg" },
+    { name: "THP Group", logo: "/assets/logos/thp.png" },
     { name: "Mondelez", logo: "/assets/logos/mondelez.svg" },
     { name: "Acecook", logo: "/assets/logos/acecook.svg" },
     { name: "Samsung", logo: "/assets/logos/samsung.svg" },
@@ -276,14 +299,14 @@ const SERVICE_CLIENTS: Record<string, ClientLogo[]> = {
     { name: "LG", logo: "/assets/logos/lg.svg" },
     { name: "Toshiba", logo: "/assets/logos/toshiba.svg" },
     { name: "AQUA", logo: "/assets/logos/aqua.svg" },
-    { name: "TP-Link", logo: "/assets/logos/tp-link.svg" },
+    { name: "TP-Link", logo: "/assets/logos/tplink.png" },
     { name: "Abbott", logo: "/assets/logos/abbott.svg" },
-    { name: "Trung Nguyên", logo: "/assets/logos/trung-nguyen.svg" },
-    { name: "VPMilk", logo: "/assets/logos/vpmilk.svg" },
-      { name: "Vinamilk", logo: "/assets/logos/vinamilk.svg" }
+    { name: "Trung Nguyên", logo: "/assets/logos/trungnguyen.png" },
+    { name: "VPMilk", logo: "/assets/logos/vpmilk.png" },
+    { name: "Vinamilk", logo: "/assets/logos/vinamilk.svg" }
   ],
   "ai-automation": [
-    { name: "ACACY Internal" },
+    { name: "ACACY Internal", logo: "/assets/logos/acacy.png" },
     { name: "Heineken", logo: "/assets/logos/heineken.svg" },
     { name: "Unilever", logo: "/assets/logos/unilever.svg" }
   ]
@@ -311,7 +334,7 @@ const SERVICE_META: Record<string, ServiceMeta> = {
     ecosystemFlow: "Outlet Visit → Scorecard → Photo Proof → QC Review",
     tags: ["Audit", "Perfect Store", "Scorecard", "Photo Proof", "QC"],
     prefix: "audit",
-    previewTitles: ["Outlet Checklist", "Scorecard", "Photo Proof", "QC Review"]
+    previewTitles: ["System Screen 01", "System Screen 02", "System Screen 03", "System Screen 04"]
   },
   merchandising: {
     id: "merchandising",
@@ -410,7 +433,138 @@ const SERVICE_META: Record<string, ServiceMeta> = {
     previewTitles: ["AI Evidence Review", "AI Evidence Review 02"]
   }
 };
+const CLIENT_CHALLENGE_BY_SERVICE_ID: Record<string, Omit<ClientChallenge, "serviceId">> = {
+  elearning: {
+    id: "field-readiness-control",
+    statement: "Ensure every field team is execution-ready before deployment.",
+    shortLabel: "Field readiness control",
+    menuSubtitle: "Training completion, certification, and execution consistency",
+    fieldWorkflow: "Assign training content, track learner progress, validate completion, and certify field readiness.",
+    dataCaptured: "Training progress, completion rate, learner status, quiz results, and team readiness gaps.",
+    dashboardOutput: "Training dashboard, readiness status, completion tracking, and manager follow-up view.",
+    actionTriggered: "Remind incomplete users, coach low-readiness teams, and prepare teams before field execution.",
+    businessValue: "Improve field readiness and reduce execution inconsistency caused by knowledge gaps."
+  },
 
+  audit: {
+    id: "store-compliance-visibility",
+    statement: "Gain real-time visibility into store execution quality and compliance gaps.",
+    shortLabel: "Store compliance visibility",
+    menuSubtitle: "Perfect Store scoring, audit evidence, and corrective action control",
+    fieldWorkflow: "Outlet visit with execution checklist, photo proof, GPS, and scoring logic.",
+    dataCaptured: "Store score, compliance gaps, display evidence, competitor notes, and QC status.",
+    dashboardOutput: "Perfect Store score, execution heatmap, issue list, and supervisor performance view.",
+    actionTriggered: "Assign corrective actions, approve evidence, escalate gaps, and follow up by outlet.",
+    businessValue: "Improve execution discipline and reduce blind spots across stores."
+  },
+
+  merchandising: {
+    id: "retail-execution-productivity",
+    statement: "Improve merchandiser productivity and retail display execution at outlet level.",
+    shortLabel: "Retail execution productivity",
+    menuSubtitle: "Route discipline, display compliance, and field productivity tracking",
+    fieldWorkflow: "Route plan, store visit, display check, stock and facing update, and issue capture.",
+    dataCaptured: "Visit completion, display quality, stock gaps, POSM condition, time in store, and photo evidence.",
+    dashboardOutput: "Productivity dashboard, outlet coverage, display compliance, and exception tracking.",
+    actionTriggered: "Coach low-performing routes, fix display issues, and prioritize stores with execution gaps.",
+    businessValue: "Increase field productivity and improve retail execution consistency."
+  },
+
+  posm: {
+    id: "trade-asset-compliance",
+    statement: "Protect trade investment through POSM installation proof and compliance control.",
+    shortLabel: "Trade asset compliance",
+    menuSubtitle: "Installation tracking, photo proof, QC approval, and outlet-level visibility",
+    fieldWorkflow: "Assign installation tasks, capture before-after photos, submit evidence, and request QC approval.",
+    dataCaptured: "Installation status, outlet location, photo proof, item condition, QC result, and completion date.",
+    dashboardOutput: "Installation progress, compliance rate, pending QC list, and outlet-level proof library.",
+    actionTriggered: "Approve, reject, rework, or escalate incomplete installations by outlet and team.",
+    businessValue: "Protect trade investment and ensure POSM is installed correctly in market."
+  },
+
+  sales: {
+    id: "sales-coverage-performance",
+    statement: "Strengthen sales coverage, outlet visit discipline, and field performance visibility.",
+    shortLabel: "Sales coverage performance",
+    menuSubtitle: "Route execution, outlet activity, order tracking, and KPI visibility",
+    fieldWorkflow: "Plan routes, visit outlets, update sales activity, track orders, and monitor SKU coverage.",
+    dataCaptured: "Visit status, order update, outlet notes, SKU coverage, route completion, and sales KPI inputs.",
+    dashboardOutput: "Sales visit dashboard, route compliance, order activity, outlet performance, and KPI tracking.",
+    actionTriggered: "Follow up missed visits, improve route discipline, identify low-performing outlets, and coach teams.",
+    businessValue: "Improve sales visibility and make outlet-level execution easier to manage."
+  },
+
+  activation: {
+    id: "activation-performance-impact",
+    statement: "Measure activation execution quality and convert campaign activity into business insight.",
+    shortLabel: "Activation performance impact",
+    menuSubtitle: "Campaign execution, promoter tracking, consumer feedback, and performance reporting",
+    fieldWorkflow: "Set up campaign, assign promoters, track daily activity, capture results, and log issues.",
+    dataCaptured: "Attendance, sampling volume, trial results, consumer feedback, outlet photos, and sales uplift signals.",
+    dashboardOutput: "Campaign performance, location comparison, issue tracking, and client-ready reporting.",
+    actionTriggered: "Shift resources, adjust execution plan, resolve issues, and prepare performance review.",
+    businessValue: "Make activation performance measurable and easier to optimize during the campaign."
+  },
+
+  census: {
+    id: "outlet-data-foundation",
+    statement: "Build a reliable outlet data foundation for planning, coverage, and execution control.",
+    shortLabel: "Outlet data foundation",
+    menuSubtitle: "Trade census, outlet universe mapping, channel classification, and master data quality",
+    fieldWorkflow: "Survey outlets, verify GPS, classify channels, update outlet profile, and validate duplicates.",
+    dataCaptured: "Outlet profile, location, channel, coverage status, photos, contact details, and operating attributes.",
+    dashboardOutput: "Outlet universe map, channel segmentation, coverage analysis, and planning data foundation.",
+    actionTriggered: "Clean master data, update coverage plans, define routes, and improve territory decisions.",
+    businessValue: "Build a reliable data foundation for sales, execution, and resource planning."
+  },
+
+  "bi-platform": {
+    id: "management-reporting-automation",
+    statement: "Turn fragmented field data into automated management dashboards and faster decisions.",
+    shortLabel: "Reporting automation",
+    menuSubtitle: "BI dashboards, data warehouse, executive visibility, and automated reporting",
+    fieldWorkflow: "Connect field workflows, validate data, structure reporting logic, and publish dashboards.",
+    dataCaptured: "Validated field data, KPI model, historical trend, exception data, and client reporting inputs.",
+    dashboardOutput: "Power BI / Superset dashboards, executive summary, drilldown views, and automated reports.",
+    actionTriggered: "Review KPIs, detect exceptions, trigger follow-up, and align teams in management meetings.",
+    businessValue: "Reduce reporting workload and move teams from manual collection to faster decisions."
+  },
+
+  "ai-automation": {
+    id: "evidence-trust-automation",
+    statement: "Scale evidence validation with AI-powered checking, exception detection, and automation.",
+    shortLabel: "Evidence trust automation",
+    menuSubtitle: "AI checking, OCR, exception alerts, and evidence review automation",
+    fieldWorkflow: "Collect field evidence, run AI checking, detect exceptions, and route issues for review.",
+    dataCaptured: "Photo evidence, OCR result, validation status, exception type, review history, and follow-up status.",
+    dashboardOutput: "AI validation dashboard, exception queue, evidence status, and automation performance view.",
+    actionTriggered: "Flag suspicious evidence, prioritize manual review, trigger correction, and reduce repetitive checking.",
+    businessValue: "Improve evidence trust while reducing manual review workload."
+  }
+};
+
+const CLIENT_CHALLENGES: ClientChallenge[] = SERVICE_MENU_ORDER.map((serviceId) => {
+  const service = SERVICE_META[serviceId];
+  const challenge = CLIENT_CHALLENGE_BY_SERVICE_ID[serviceId];
+
+  return {
+    serviceId,
+    id: challenge?.id ?? `${serviceId}-challenge`,
+    statement: challenge?.statement ?? `I need to improve ${service?.title ?? "field execution"}.`,
+    shortLabel: challenge?.shortLabel ?? service?.title ?? "Field challenge",
+    menuSubtitle: challenge?.menuSubtitle ?? service?.menuSubtitle ?? "Operating workflow and visibility",
+    fieldWorkflow: challenge?.fieldWorkflow ?? service?.ecosystemFlow ?? "Field workflow execution.",
+    dataCaptured: challenge?.dataCaptured ?? "Operational data, field evidence, status, and issue records.",
+    dashboardOutput: challenge?.dashboardOutput ?? "Dashboard visibility, KPI tracking, and management reporting.",
+    actionTriggered: challenge?.actionTriggered ?? "Follow-up actions, escalation, and management review.",
+    businessValue: challenge?.businessValue ?? service?.valueStatement ?? "Improve operating control and execution visibility."
+  };
+});
+
+
+function getChallengeByServiceId(serviceId: string): ClientChallenge {
+  return CLIENT_CHALLENGES.find((challenge) => challenge.serviceId === serviceId) ?? CLIENT_CHALLENGES[0];
+}
 const PIPELINE_STEPS: PipelineStep[] = [
   {
     id: "field",
@@ -472,17 +626,17 @@ function getServiceClients(serviceId: string): ClientLogo[] {
 
 function getPreviewSlidesForService(service: ServiceMeta) {
   const prefix = service.prefix.toLowerCase();
-  
+
   // Find all files that start with the prefix or known aliases
   const matchingFiles = ALL_PREVIEW_FILES.filter(f => {
     const lowerFile = f.toLowerCase();
     const isMain = lowerFile.startsWith(prefix + '_') || lowerFile.startsWith(prefix + '-');
-    
+
     // Legacy/alias matching
     let isAlias = false;
     if (prefix === "merchandising") isAlias = lowerFile.startsWith("mer") || lowerFile.startsWith("display");
     if (prefix === "audit") isAlias = lowerFile.startsWith("ff") || lowerFile.startsWith("audit");
-    
+
     return isMain || isAlias;
   });
 
@@ -492,10 +646,10 @@ function getPreviewSlidesForService(service: ServiceMeta) {
     const namePart = f.split('.')[0];
     const parts = namePart.split(/_|-/);
     const lastPart = parts[parts.length - 1];
-    
+
     const index = parseInt(lastPart.replace(/[^0-9]/g, '')) || 0;
     const key = index > 0 ? index.toString() : namePart;
-    
+
     if (!screenGroups[key]) screenGroups[key] = [];
     screenGroups[key].push(`/assets/previews/${f}`);
   });
@@ -505,7 +659,7 @@ function getPreviewSlidesForService(service: ServiceMeta) {
     if (!isNaN(na) && !isNaN(nb)) return na - nb;
     return a.localeCompare(b);
   });
-  
+
   if (keys.length === 0) {
     return service.previewTitles.map((title, index) => ({
       title,
@@ -535,7 +689,6 @@ export default function App() {
       <main>
         <HeroCommandCenter />
         <TrustedProofWall />
-        <FailureContrast />
         <FieldDecisionEngine />
         <ServiceExplorer
           selectedServiceId={selectedServiceId}
@@ -563,15 +716,7 @@ function Header() {
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex">
-          <a href="#trusted" className="text-sm font-semibold text-slate-600 transition hover:text-slate-950">
-            Client Proof
-          </a>
-          <a href="#engine" className="text-sm font-semibold text-slate-600 transition hover:text-slate-950">
-            Data Engine
-          </a>
-          <a href="#service" className="text-sm font-semibold text-slate-600 transition hover:text-slate-950">
-            Services
-          </a>
+
           <a
             href="#service"
             className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_16px_36px_rgba(2,6,23,0.16)] transition hover:-translate-y-0.5"
@@ -612,14 +757,13 @@ function HeroCommandCenter() {
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                A proof-driven operating ecosystem connecting field execution, workforce readiness,
-                outlet data, BI dashboards, AI checking, and continuous optimization.
+                HubOne helps commercial teams control field execution, verify outlet evidence, manage field teams, and turn daily operations into clear dashboards and follow-up actions.
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                <HeroStat value="3" label="Operating layers" />
-                <HeroStat value="13" label="System modules" />
-                <HeroStat value="Live" label="Day-to-day operation" />
+                <HeroStat value="3" label="Operating domains" />
+                <HeroStat value="13+" label="Connected systems" />
+                <HeroStat value="~ 40%" label="Vietnam MNC are using HubOne Ecosystem" />
               </div>
             </div>
 
@@ -908,11 +1052,16 @@ function LogoTile({ brand }: { brand: ClientLogo }) {
           src={getBrandLogo(brand)}
           alt={brand.name + " logo"}
           className="max-h-[64px] max-w-[150px] object-contain transition-transform duration-300"
-          style={{ transform: getLogoScale(brand.name) }}
+          style={{
+            transform: getLogoScale(brand.name),
+            transformOrigin: "center",
+          }}
           onError={() => setHasError(true)}
         />
       ) : (
-        <div className="text-center text-sm font-extrabold tracking-tight text-slate-700">{""}</div>
+        <div className="text-center text-sm font-extrabold tracking-tight text-slate-700">
+          {""}
+        </div>
       )}
 
       <div className="text-center text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
@@ -1004,8 +1153,8 @@ function FieldDecisionEngine() {
       <div className="mx-auto max-w-[1680px]">
         <SectionHeading
           kicker="Field-to-decision engine"
-          title="Field activity becomes structured data, BI visibility, AI checking, and management action."
-          body="This is the operating story that separates HubOne from a normal app: field activity is not only captured, it becomes trusted data and decision-ready output."
+          title="From field activity to accountable management action."
+          body="HubOne turns daily market execution into a controlled operating loop: capture the work, validate the evidence, govern the data, visualize performance, detect exceptions, and close the action."
         />
 
         <div className="mt-8 overflow-hidden rounded-[38px] border border-white/75 bg-white/86 p-5 shadow-[0_32px_90px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:p-7">
@@ -1020,11 +1169,10 @@ function FieldDecisionEngine() {
                       key={step.id}
                       type="button"
                       onClick={() => setActiveIndex(index)}
-                      className={`group relative rounded-[26px] border p-4 text-left transition ${
-                        activeIndex === index
-                          ? "border-slate-950 bg-slate-950 text-white shadow-[0_22px_55px_rgba(2,6,23,0.18)]"
-                          : "border-slate-200 bg-white/90 text-slate-900 hover:-translate-y-1 hover:bg-white"
-                      }`}
+                      className={`group relative rounded-[26px] border p-4 text-left transition ${activeIndex === index
+                        ? "border-slate-950 bg-slate-950 text-white shadow-[0_22px_55px_rgba(2,6,23,0.18)]"
+                        : "border-slate-200 bg-white/90 text-slate-900 hover:-translate-y-1 hover:bg-white"
+                        }`}
                     >
                       <div className={`grid h-11 w-11 place-items-center rounded-2xl ${activeIndex === index ? "bg-white/10" : "bg-slate-50"}`}>
                         <PipelineIcon type={step.icon} active={activeIndex === index} />
@@ -1137,12 +1285,12 @@ function ServiceExplorer({
     <section id="service" className="px-4 pt-10 lg:px-8">
       <div className="mx-auto max-w-[1680px]">
         <SectionHeading
-          kicker="Service-first proof explorer"
-          title="Explore how HubOne supports each commercial execution challenge."
-          body="Select a system to see how HubOne works in real operation — from client proof and business value to workflow role and system screens."
+          kicker="Client problem journey"
+          title="Start with the client challenge, then show the operating model behind it."
+          body="Instead of listing systems like a company profile, this section lets clients select a field challenge and see how HubOne turns it into workflow, data, dashboards, actions, and business value."
         />
 
-        <div className="mt-8 grid gap-6 xl:grid-cols-[300px_400px_minmax(0,1fr)]">
+        <div className="mt-8 grid gap-6 xl:grid-cols-[360px_500px_minmax(0,1fr)]">
           <GlassPanel>
             <ServiceMenu selectedServiceId={selectedServiceId} onSelect={onSelectService} />
           </GlassPanel>
@@ -1160,95 +1308,168 @@ function ServiceExplorer({
   );
 }
 
-function ServiceMenu({ selectedServiceId, onSelect }: { selectedServiceId: string; onSelect: (id: string) => void }) {
+function ServiceMenu({
+  selectedServiceId,
+  onSelect
+}: {
+  selectedServiceId: string;
+  onSelect: (id: string) => void;
+}) {
   return (
     <div>
       <div className="mb-5 flex items-center gap-3">
         <div className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-950 text-white">
           <MousePointerClick size={17} />
         </div>
+
         <div>
-          <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Service list</div>
-          <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">Select a system</div>
+          <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
+            Business challenge
+          </div>
+
+          <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
+            Select a problem
+          </div>
         </div>
       </div>
 
-      <div className="space-y-3">
-        {SERVICE_MENU_ORDER.map((serviceId) => {
-          const service = getServiceMeta(serviceId);
-          const isActive = selectedServiceId === serviceId;
+      <LayoutGroup>
+        <div className="space-y-2.5">
+          {CLIENT_CHALLENGES.map((challenge, index) => {
+            const isActive = selectedServiceId === challenge.serviceId;
 
-          return (
-            <motion.button
-              key={serviceId}
-              type="button"
-              whileHover={{ y: -2 }}
-              onClick={() => onSelect(serviceId)}
-              className={`w-full rounded-[24px] border p-4 text-left transition ${
-                isActive
+            return (
+              <motion.button
+                key={challenge.id}
+                type="button"
+                layout
+                initial={false}
+                onClick={() => onSelect(challenge.serviceId)}
+                whileTap={{ scale: 0.99 }}
+                transition={{
+                  layout: {
+                    duration: 0.34,
+                    ease: [0.22, 1, 0.36, 1]
+                  }
+                }}
+                className={`w-full overflow-hidden rounded-[24px] border text-left transition-colors duration-300 ${isActive
                   ? "border-slate-950 bg-slate-950 text-white shadow-[0_18px_44px_rgba(2,6,23,0.16)]"
-                  : "border-slate-200 bg-white/85 text-slate-950 hover:bg-white"
-              }`}
-            >
-              <div className="text-lg font-semibold tracking-tight">{service.title}</div>
-              <p className={`mt-2 text-sm leading-6 ${isActive ? "text-slate-300" : "text-slate-600"}`}>
-                {service.menuSubtitle}
-              </p>
-            </motion.button>
-          );
-        })}
-      </div>
+                  : "border-slate-200 bg-white/90 text-slate-950 shadow-[0_10px_26px_rgba(15,23,42,0.04)] hover:border-sky-200 hover:bg-white"
+                  }`}
+              >
+                <motion.div
+                  layout
+                  className={isActive ? "px-5 py-5" : "px-4 py-4"}
+                  transition={{
+                    layout: {
+                      duration: 0.34,
+                      ease: [0.22, 1, 0.36, 1]
+                    }
+                  }}
+                >
+                  <div className={isActive ? "flex items-start gap-3" : "flex items-center gap-3"}>
+                    <div
+                      className={`grid shrink-0 place-items-center rounded-full border font-extrabold transition-colors duration-300 ${isActive
+                        ? "h-8 w-8 border-white/20 bg-white/10 text-sm text-white"
+                        : "h-8 w-8 border-slate-200 bg-slate-50 text-sm text-slate-500"
+                        }`}
+                    >
+                      {index + 1}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`font-semibold tracking-tight transition-colors duration-300 ${isActive
+                          ? "text-base leading-7 text-white"
+                          : "truncate text-base leading-8 text-slate-950"
+                          }`}
+                      >
+                        {isActive ? `“${challenge.statement}”` : challenge.shortLabel}
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            key="challenge-detail"
+                            initial={{ opacity: 0, height: 0, y: -4 }}
+                            animate={{ opacity: 1, height: "auto", y: 0 }}
+                            exit={{ opacity: 0, height: 0, y: -4 }}
+                            transition={{
+                              duration: 0.28,
+                              ease: [0.22, 1, 0.36, 1]
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <p className="mt-3 text-sm leading-7 text-slate-300">
+                              {challenge.menuSubtitle}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
     </div>
   );
 }
 
 function ServiceProofPanel({ service }: { service: ServiceMeta }) {
   const clients = getServiceClients(service.id);
+  const challenge = getChallengeByServiceId(service.id);
 
   return (
     <div>
       <div className="inline-flex rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-sky-800">
-        Selected service
+        Selected challenge
       </div>
 
-      <h3 className="mt-5 text-4xl font-semibold tracking-tight text-slate-950">{service.title}</h3>
-      <p className="mt-4 text-base leading-7 text-slate-600">{service.valueStatement}</p>
+      <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-slate-950">
+        “{challenge.statement}”
+      </h3>
 
-      <div className="mt-6 rounded-[26px] border border-slate-200 bg-slate-50/88 p-5">
+      <div className="mt-5 rounded-[26px] border border-slate-200 bg-white/80 p-5 shadow-[0_18px_44px_rgba(15,23,42,0.05)]">
+        <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
+          Recommended operating system
+        </div>
+
+        <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
+          {service.title}
+        </div>
+
+        <p className="mt-3 text-sm leading-6 text-slate-600">
+          {service.valueStatement}
+        </p>
+      </div>
+
+      <div className="mt-5 rounded-[26px] border border-slate-200 bg-slate-50/88 p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
-            Clients using this solution
+          <div>
+            <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
+              Proof from similar deployments
+            </div>
+
+            <div className="mt-1 text-sm font-medium text-slate-500">
+              Clients using this solution
+            </div>
           </div>
-          <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-sm font-extrabold text-slate-700 shadow-sm">
             {clients.length}
           </span>
         </div>
 
         <div className={`mt-4 grid gap-3 ${service.id === "bi-platform" ? "grid-cols-3" : "grid-cols-2"}`}>
           {clients.map((client) => (
-            <MiniLogo key={client.name} client={client} compact={service.id === "bi-platform"} />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-6 rounded-[26px] border border-slate-200 bg-slate-50/88 p-5">
-        <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Ecosystem position</div>
-
-        <div className="mt-4 flex gap-4">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-950 text-white">
-            <ShieldCheck size={18} />
-          </div>
-          <div>
-            <div className="text-xl font-semibold tracking-tight text-slate-950">{service.ecosystemLayer}</div>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{service.ecosystemFlow}</p>
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {service.tags.map((tag) => (
-            <span key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-              {tag}
-            </span>
+            <MiniLogo
+              key={client.name}
+              client={client}
+              compact={service.id === "bi-platform"}
+            />
           ))}
         </div>
       </div>
@@ -1256,60 +1477,58 @@ function ServiceProofPanel({ service }: { service: ServiceMeta }) {
   );
 }
 
+
+
 function MiniLogo({ client, compact = false }: { client: ClientLogo; compact?: boolean }) {
   const [hasError, setHasError] = useState(false);
+  const logoSrc = getBrandLogo(client);
 
   return (
-    <div className={`flex flex-col items-center justify-center gap-0 rounded-[18px] border border-slate-200 bg-white px-3 py-2 shadow-[0_10px_24px_rgba(15,23,42,0.04)] ${compact ? "h-24" : "h-28"}`}>
-      {getBrandLogo(client) && !hasError ? (
-        <img
-          src={getBrandLogo(client)}
-          alt={client.name + " logo"}
-          className={`${compact ? "max-h-8 max-w-[90px]" : "max-h-10 max-w-[120px]"} object-contain`}
-          style={{ transform: getLogoScale(client.name) }}
-          onError={() => setHasError(true)}
-        />
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.18 }}
+      className={`group flex items-center justify-center rounded-[22px] border border-slate-200 bg-white px-5 shadow-[0_14px_34px_rgba(15,23,42,0.05)] transition hover:border-sky-200 hover:shadow-[0_18px_44px_rgba(14,165,233,0.10)] ${compact ? "h-20 px-3" : "h-[92px]"
+        }`}
+    >
+      {logoSrc && !hasError ? (
+        <div className="flex h-full w-full items-center justify-center overflow-visible">
+          <img
+            src={logoSrc}
+            alt={client.name + " logo"}
+            className={`${compact ? "max-h-12 max-w-[92px]" : "max-h-16 max-w-[150px]"
+              } object-contain transition-transform duration-300`}
+            style={{
+              transform: getLogoScale(client.name),
+              transformOrigin: "center",
+            }}
+            onError={() => setHasError(true)}
+          />
+        </div>
       ) : (
-        <div className="text-center text-xs font-extrabold tracking-tight text-slate-700">{""}</div>
+        <div className="text-center text-sm font-extrabold tracking-tight text-slate-700">
+          {client.name}
+        </div>
       )}
-
-      <div className="text-center text-[10px] font-bold uppercase leading-3 tracking-[0.06em] text-slate-500">
-        {""}
-      </div>
-    </div>
+    </motion.div>
   );
 }
 
 function SystemScreenPanel({ service }: { service: ServiceMeta }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const slides = getPreviewSlidesForService(service);
-
   const activeSlide = slides[activeIndex] ?? slides[0];
-
-  const goPrev = () => setActiveIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  const goNext = () => setActiveIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
 
   return (
     <div>
-      <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-start 2xl:justify-between">
-        <div>
-          <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">System screen</div>
-          <h4 className="mt-2 text-4xl font-semibold tracking-tight text-slate-950">{activeSlide.title}</h4>
+      <div>
+        <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
+          System screen
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button onClick={goPrev} className="inline-flex items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-            <ChevronLeft className="mr-1" size={16} /> Prev
-          </button>
-          <button onClick={goNext} className="inline-flex items-center rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900">
-            Next <ChevronRight className="ml-1" size={16} />
-          </button>
-          <button onClick={() => setIsExpanded(true)} className="inline-flex items-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-            <Maximize2 className="mr-1" size={16} /> Expand
-          </button>
-        </div>
+        <h4 className="mt-2 text-4xl font-semibold tracking-tight text-slate-950">
+          {activeSlide.title}
+        </h4>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -1318,9 +1537,10 @@ function SystemScreenPanel({ service }: { service: ServiceMeta }) {
             key={slide.screen}
             type="button"
             onClick={() => setActiveIndex(index)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              activeIndex === index ? "bg-slate-950 text-white" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-            }`}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${activeIndex === index
+              ? "bg-slate-950 text-white"
+              : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
           >
             {slide.screen}
           </button>
@@ -1334,17 +1554,6 @@ function SystemScreenPanel({ service }: { service: ServiceMeta }) {
           fallback={`Place ${service.prefix}_${activeSlide.screen}.jpg inside public/assets/previews.`}
         />
       </div>
-
-      <AnimatePresence>
-        {isExpanded && (
-          <ExpandedPreview
-            title={activeSlide.title}
-            sources={activeSlide.sources}
-            fallback={`Place ${service.prefix}_${activeSlide.screen}.jpg inside public/assets/previews.`}
-            onClose={() => setIsExpanded(false)}
-          />
-        )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -1420,7 +1629,7 @@ function ClosingSection() {
         <div className="overflow-hidden rounded-[38px] border border-white/75 bg-slate-950 p-7 text-white shadow-[0_36px_90px_rgba(2,6,23,0.20)] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <div className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-sky-200">
+              <div className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
                 Closing message
               </div>
 
@@ -1428,35 +1637,97 @@ function ClosingSection() {
                 HubOne does not only digitize field execution. HubOne operationalizes it.
               </h2>
 
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+              {/* <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
                 The final story is clear: HubOne is not a software demo or feature catalog.
                 It is a proof-driven operating ecosystem for real FMCG execution.
-              </p>
+              </p> */}
             </div>
 
-            <div className="rounded-[30px] border border-white/10 bg-white/5 p-6">
-              <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">
-                Proposal close
+            <form
+              onSubmit={(event) => event.preventDefault()}
+              className="rounded-[30px] border border-white/10 bg-white/5 p-6"
+            >
+              <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-200">
+                Contact form
               </div>
+
               <div className="mt-3 text-2xl font-semibold tracking-tight text-white">
-                Let’s map the client’s field execution challenge into a HubOne operating model.
+                Book a free consultation with our team.
               </div>
 
-              <div className="mt-5 grid gap-3">
-                {[
-                  "Client challenge",
-                  "Relevant HubOne service",
-                  "Field workflow",
-                  "Data / BI / AI output",
-                  "Business impact"
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3 rounded-2xl bg-white/8 p-4">
-                    <CheckCircle2 className="text-emerald-400" size={17} />
-                    <div className="text-sm font-semibold text-slate-200">{item}</div>
-                  </div>
-                ))}
+              <div className="mt-6 grid gap-4">
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">
+                    Full Name <span className="text-emerald-300">*</span>
+                  </label>
+                  <input
+                    required
+                    name="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">
+                    Job title <span className="text-emerald-300">*</span>
+                  </label>
+                  <input
+                    required
+                    name="position"
+                    type="text"
+                    placeholder="e.g. Sales Manager, Trade Marketing..."
+                    className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">
+                    Email <span className="text-emerald-300">*</span>
+                  </label>
+                  <input
+                    required
+                    name="email"
+                    type="email"
+                    placeholder="name@company.com"
+                    className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">
+                    Phone number
+                  </label>
+                  <input
+                    name="phone"
+                    type="tel"
+                    placeholder="Optional"
+                    className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-200">
+                    Message <span className="text-emerald-300">*</span>
+                  </label>
+                  <textarea
+                    required
+                    name="message"
+                    rows={4}
+                    placeholder="Tell us what you would like HubOne to support."
+                    className="w-full resize-none rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-300"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="mt-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-sky-100"
+                >
+                  Submit information
+                </button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>
@@ -1484,10 +1755,10 @@ function SectionHeading({ kicker, title, body }: { kicker: string; title: string
       <div className="inline-flex rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-sky-800">
         {kicker}
       </div>
-      <h2 className="mt-5 max-w-6xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+      <h2 className="mt-5 max-w-none text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
         {title}
       </h2>
-      <p className="mt-4 max-w-4xl text-lg leading-8 text-slate-600">{body}</p>
+      <p className="mt-4 max-w-6xl text-lg leading-8 text-slate-600">{body}</p>
     </div>
   );
 }
