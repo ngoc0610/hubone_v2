@@ -1,0 +1,11 @@
+{
+  "created_at": "20260509_193140",
+  "root": "D:\\HuboneSpecs",
+  "input_file": "D:\\HuboneSpecs\\tools\\change_input.txt",
+  "files": [
+    {
+      "path": "src/data/service_patch_note.txt",
+      "backed_up": false
+    }
+  ]
+}

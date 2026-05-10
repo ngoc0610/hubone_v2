@@ -1,0 +1,178 @@
+cd D:\HuboneSpecs
+
+$path = ".\src\App.tsx"
+$backupDir = ".\backups\wording_concept_update_" + (Get-Date -Format "yyyyMMdd_HHmmss")
+New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
+Copy-Item $path "$backupDir\App.tsx" -Force
+
+$content = Get-Content -Raw -Encoding UTF8 $path
+
+# HERO
+$content = $content.Replace(
+"Field-Driven Technology for Real FMCG Execution",
+"Field-Driven Ecosystem for Commercial Excellence Execution"
+)
+
+$content = $content.Replace(
+"HubOne helps commercial teams manage field execution, workforce readiness,
+                outlet data, BI reporting, and AI-assisted operation in one connected ecosystem.",
+"HubOne connects field execution, people operations, outlet data, BI visibility, and AI-enabled workflows into one ecosystem that helps commercial teams manage execution with better control and speed."
+)
+
+$content = $content.Replace(
+"Built from field reality. Proven at FMCG scale. Optimized every day.",
+"Built from field reality. Connected across execution. Optimized for daily operation."
+)
+
+$content = $content.Replace(
+"Built from field reality. Connected across execution. Optimized every day.",
+"Built from field reality. Connected across execution. Optimized for daily operation."
+)
+
+$content = $content.Replace("See How It Works", "Explore Ecosystem")
+$content = $content.Replace("View Clients", "View Client Proof")
+$content = $content.Replace("3 Core Domains", "3 Core Domains")
+$content = $content.Replace("13 Solutions", "13+ Solutions")
+$content = $content.Replace("13+ Solutions", "13+ Solutions")
+$content = $content.Replace("Daily operation", "Daily Operation")
+
+# HERO ECOSYSTEM MAP
+$content = $content.Replace(
+"Operating Orchestration Layer",
+"Commercial Control Layer"
+)
+
+$content = $content.Replace(
+"The central control layer that connects systems, routes workflows, applies business rules,
+        and coordinates execution across field, workforce, and intelligence operations.",
+"The central layer that connects daily workflows, business rules, approvals, and operating controls across HubOne systems."
+)
+
+$content = $content.Replace(
+"Connects systems, routes workflows, applies business rules, and coordinates execution across field, workforce, and intelligence operations.",
+"The central layer that connects daily workflows, business rules, approvals, and operating controls across HubOne systems."
+)
+
+$content = $content.Replace(">Rules<", ">Rules<")
+$content = $content.Replace(">Approval<", ">Approval<")
+
+$content = $content.Replace(
+"Manage outlet visits, audit quality, display execution, POSM, sales activity, and activation performance.",
+"Field-facing systems that support outlet visits, audits, display quality, POSM, sales activity, activation, and in-market execution control."
+)
+
+$content = $content.Replace(
+"Support recruitment, workforce operation, training readiness, and field team compliance.",
+"Workforce systems that support recruitment, HR operations, training readiness, and field team compliance."
+)
+
+$content = $content.Replace(
+"Turn outlet data, field evidence, BI dashboards, and AI checking into faster management action.",
+"Data, reporting, and automation systems that improve visibility, decision-making, and continuous optimization."
+)
+
+# CLIENT PROOF
+$content = $content.Replace(
+"Trusted across leading execution-heavy industries.",
+"Trusted across commercial execution environments."
+)
+
+$content = $content.Replace(
+"HubOne supports commercial execution needs across FMCG, beverage, food, nutrition, and consumer electronics operations.",
+"HubOne supports execution visibility, field control, workforce readiness, and commercial reporting across leading client categories."
+)
+
+$content = $content.Replace(
+"Retail execution, channel visibility, brand activation, and field performance tracking.",
+"Retail execution, channel visibility, brand activation, and field performance tracking."
+)
+
+$content = $content.Replace(
+"Outlet coverage, sales visibility, display execution, and route-level performance control.",
+"Outlet coverage, sales visibility, display execution, and route-level performance control."
+)
+
+$content = $content.Replace(
+"Distribution visibility, outlet data, training readiness, and commercial reporting.",
+"Distribution visibility, outlet data, training readiness, and commercial reporting."
+)
+
+$content = $content.Replace(
+"Promoter management, retail display quality, store visibility, and execution compliance.",
+"Promoter management, retail display quality, store visibility, and execution compliance."
+)
+
+# BEYOND THE DEMO
+$content = $content.Replace(
+"What matters in daily field operation.",
+"What matters after go-live."
+)
+
+$content = $content.Replace(
+"A field execution platform should not be evaluated by screens alone. Clients need workflow fit, evidence trust, supervisor control, data readiness, and continuous optimization.",
+"A platform should not be judged by screens alone. Clients need workflow fit, evidence trust, supervisor control, data readiness, and continuous improvement in daily operation."
+)
+
+$content = $content.Replace(
+"The real value is not only launching a system. It is making execution more visible, reliable, and actionable every day.",
+"The value is not only launching a system. It is making execution more visible, reliable, and actionable every day."
+)
+
+# OPERATING FLOW
+$content = $content.Replace(
+"HubOne connects field workflows, evidence validation, data warehouse, BI dashboards, AI checking, and action follow-up into one operating flow.",
+"HubOne connects field workflows, evidence validation, data foundation, BI dashboards, AI checking, and action follow-up into one commercial execution flow."
+)
+
+$content = $content.Replace(
+"Data Warehouse",
+"Data Foundation"
+)
+
+$content = $content.Replace(
+"BI Platform",
+"BI Visibility"
+)
+
+$content = $content.Replace(
+"AI / Automation",
+"AI Assistance"
+)
+
+$content = $content.Replace(
+"Management Action",
+"Action Follow-up"
+)
+
+# SOLUTION EXPLORER
+$content = $content.Replace(
+"Choose a business challenge. See how HubOne supports it.",
+"Choose a commercial execution need. See how HubOne supports it."
+)
+
+$content = $content.Replace(
+"Review each HubOne solution by business value, client usage, ecosystem role, and system screen.",
+"Review each HubOne solution by business value, client usage, ecosystem role, and system screen."
+)
+
+# CLOSING
+$content = $content.Replace(
+"Turn your field execution challenge into a connected operating model.",
+"Turn commercial execution challenges into a connected operating model."
+)
+
+$content = $content.Replace(
+"HubOne helps clients connect people, field workflows, data, dashboards, AI, and continuous improvement into one practical execution ecosystem.",
+"HubOne helps clients connect people, field workflows, data, dashboards, AI, and continuous improvement into one practical commercial execution ecosystem."
+)
+
+$content = $content.Replace(
+"Not just a software demo. A proof-driven operating ecosystem for real commercial execution.",
+"Not just a software demo. A field-driven ecosystem for commercial excellence execution."
+)
+
+Set-Content -Path $path -Value $content -Encoding UTF8
+
+Write-Host "Wording update applied successfully." -ForegroundColor Green
+Write-Host "Backup saved to: $backupDir" -ForegroundColor Cyan
+Write-Host "Run: npm run dev" -ForegroundColor Yellow

@@ -1,0 +1,1 @@
+This patch note is only a marker. The actual UI patch should be applied to App.tsx in the next step if the current layout is confirmed.

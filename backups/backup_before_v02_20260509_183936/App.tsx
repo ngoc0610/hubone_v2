@@ -1,0 +1,514 @@
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  CheckCircle2,
+  ClipboardCheck,
+  Database,
+  Layers3,
+  MapPinned,
+  Menu,
+  MonitorSmartphone,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow
+} from "lucide-react";
+import {
+  ecosystemLayers,
+  flow,
+  journeys,
+  metrics,
+  services,
+  uxGroups
+} from "./data/huboneContent";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0 }
+};
+
+export default function App() {
+  const [selectedService, setSelectedService] = useState(services[0].id);
+
+  const currentService = useMemo(() => {
+    return services.find((service) => service.id === selectedService) ?? services[0];
+  }, [selectedService]);
+
+  return (
+    <div className="min-h-screen text-slate-950">
+      <Header />
+
+      <main>
+        <section id="overview" className="section-shell">
+          <div className="container-shell">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              transition={{ duration: 0.45 }}
+              className="glass-panel overflow-hidden p-6 sm:p-8 lg:p-10"
+            >
+              <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <div>
+                  <div className="kicker">HubOne Capability Website</div>
+                  <h1 className="max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                    Field-Driven Technology for Real FMCG Execution
+                  </h1>
+                  <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+                    HubOne connects field operations, workforce workflows, outlet data,
+                    dashboards, AI, and continuous optimization into one operating
+                    ecosystem for better visibility, control, and execution speed.
+                  </p>
+
+                  <div className="mt-6 inline-flex rounded-full border border-sky-100 bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-800">
+                    Built from field reality. Proven at FMCG scale. Optimized every day.
+                  </div>
+
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="#services" className="btn-primary">
+                      Explore Services <ArrowRight className="ml-2" size={16} />
+                    </a>
+                    <a href="#ecosystem" className="btn-secondary">
+                      View Ecosystem
+                    </a>
+                  </div>
+                </div>
+
+                <HeroSystemVisual />
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="pb-12">
+          <div className="container-shell grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {metrics.map((metric, index) => (
+              <AnimatedCard key={metric.label} delay={index * 0.05}>
+                <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+                  {metric.label}
+                </div>
+                <div className="mt-4 text-4xl font-semibold tracking-tight">
+                  {metric.value}
+                </div>
+                <p className="mt-3 text-sm leading-6 text-slate-600">
+                  {metric.detail}
+                </p>
+              </AnimatedCard>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-shell bg-white/40">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="Strategic difference"
+              title="Not only tech. Field experts, live operation, data, BI, AI, and continuous optimization."
+              body="The strongest message is that HubOne is not a demo platform or standalone software. It is an operating ecosystem shaped by real field execution and used in daily business operations."
+            />
+
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <ValueCard
+                icon={<MapPinned />}
+                title="Field reality"
+                body="Systems are designed from real outlet, route, supervisor, PG, merchandiser, auditor, and back-office workflows."
+              />
+              <ValueCard
+                icon={<Workflow />}
+                title="Operating systems"
+                body="HubOne supports field operation, workforce, HRM, recruitment, training, BI, DWH, AI, and automation."
+              />
+              <ValueCard
+                icon={<BarChart3 />}
+                title="Data-to-decision"
+                body="Field activity flows into validated data, data warehouse, dashboards, and action-oriented management views."
+              />
+              <ValueCard
+                icon={<Sparkles />}
+                title="Daily optimization"
+                body="Live usage creates feedback loops from real users, helping improve workflows, data quality, and output."
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="ecosystem" className="section-shell">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="HubOne ecosystem"
+              title="The operating backbone behind field execution services."
+              body="HubOne should be understood as a connected ecosystem: field systems, workforce systems, data warehouse, BI dashboards, AI automation, governance, and continuous improvement."
+            />
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+              <AnimatedCard>
+                <div className="kicker">Operating stack</div>
+                <div className="space-y-3">
+                  <StackItem icon={<Bot />} title="AI & Automation" text="AI checking, OCR, alerts, workflow and report automation." />
+                  <StackItem icon={<BarChart3 />} title="BI & Decision Layer" text="Superset, Power BI, KPI dashboards, client reports." />
+                  <StackItem icon={<Database />} title="Data Foundation" text="Data Warehouse, data marts, master data, store universe." />
+                  <StackItem icon={<Users />} title="Workforce Management" text="Recruitment, HRM, payroll, attendance, e-learning." />
+                  <StackItem icon={<MapPinned />} title="Field Operation Systems" text="Audit, merchandising, POSM, sales, PG, activation, trade census." />
+                </div>
+              </AnimatedCard>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {ecosystemLayers.map((layer, index) => (
+                  <AnimatedCard key={layer.title} delay={index * 0.04}>
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-lg font-semibold">{layer.title}</h3>
+                      <div className="rounded-2xl bg-sky-50 p-3 text-sky-700">
+                        {index === 0 ? <MapPinned size={18} /> : index === 1 ? <Users size={18} /> : index === 2 ? <Database size={18} /> : index === 3 ? <BarChart3 size={18} /> : index === 4 ? <Bot size={18} /> : <ShieldCheck size={18} />}
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">{layer.desc}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {layer.items.map((item) => (
+                        <span key={item} className="chip">{item}</span>
+                      ))}
+                    </div>
+                  </AnimatedCard>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="section-shell bg-white/40">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="Service-first UX"
+              title="Choose the operation challenge. See how HubOne supports it."
+              body="Clients usually think by service or business pain point. This section maps each service to users, systems, captured data, and business value."
+            />
+
+            <div className="mt-10 grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
+              <AnimatedCard>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+                  {services.map((service) => (
+                    <button
+                      key={service.id}
+                      onClick={() => setSelectedService(service.id)}
+                      className={`rounded-2xl border p-4 text-left transition ${
+                        currentService.id === service.id
+                          ? "border-slate-950 bg-slate-950 text-white shadow-card"
+                          : "border-slate-200 bg-white hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="font-semibold">{service.name}</div>
+                      <p className={`mt-2 text-sm leading-6 ${currentService.id === service.id ? "text-slate-200" : "text-slate-600"}`}>
+                        {service.summary}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </AnimatedCard>
+
+              <AnimatedCard>
+                <div className="kicker">Selected service</div>
+                <h3 className="text-3xl font-semibold tracking-tight">{currentService.name}</h3>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  {currentService.summary}
+                </p>
+
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  <InfoBox title="Users involved" items={currentService.users} />
+                  <InfoBox title="HubOne systems" items={currentService.systems} />
+                  <InfoBox title="Data captured" items={currentService.data} />
+                  <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                    <div className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+                      Business value
+                    </div>
+                    <p className="mt-3 text-sm leading-7 text-slate-700">
+                      {currentService.value}
+                    </p>
+                  </div>
+                </div>
+              </AnimatedCard>
+            </div>
+          </div>
+        </section>
+
+        <section id="journeys" className="section-shell">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="User Journey UX"
+              title="Designed around real field users and daily workflows."
+              body="This section makes the website practical. It shows how each user role operates daily and how the system turns their actions into data and management control."
+            />
+
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {journeys.map(([role, task, output], index) => (
+                <AnimatedCard key={role} delay={index * 0.035}>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-white">
+                    {index % 4 === 0 ? <ClipboardCheck size={18} /> : index % 4 === 1 ? <MonitorSmartphone size={18} /> : index % 4 === 2 ? <Users size={18} /> : <BarChart3 size={18} />}
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold">{role}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{task}</p>
+                  <div className="mt-5 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                    <span className="font-semibold">Output:</span> {output}
+                  </div>
+                </AnimatedCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-shell bg-white/40">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="Data-to-decision UX"
+              title="From field activity to business decision."
+              body="This is the core logic for proving HubOne's value: field actions become validated data, governed DWH, BI visibility, and action."
+            />
+
+            <div className="mt-10 grid gap-4 lg:grid-cols-7">
+              {flow.map((step, index) => (
+                <motion.div
+                  key={step}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  className="panel relative p-5 lg:col-span-1"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-sm font-semibold text-white">
+                    {index + 1}
+                  </div>
+                  <div className="mt-4 text-sm font-semibold">{step}</div>
+                  {index < flow.length - 1 && (
+                    <ArrowRight className="absolute -right-4 top-1/2 hidden -translate-y-1/2 text-slate-300 lg:block" size={24} />
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+              <DashboardMock title="Power BI Executive View" desc="Client-facing visibility for KPI, trend, regional performance, and drill-down analysis." />
+              <DashboardMock title="Superset Operational View" desc="Fast internal monitoring for daily operation, issue tracking, and performance slicing." />
+              <DashboardMock title="AI Checking & Automation" desc="Validation, OCR, image review, exception alerts, and report automation." />
+            </div>
+          </div>
+        </section>
+
+        <section id="ux" className="section-shell">
+          <div className="container-shell">
+            <SectionTitle
+              kicker="Recommended UX groups"
+              title="Service-first, ecosystem-backed, data-driven UX."
+              body="These are the UX groups recommended for applying HubOne Specs v1.0 into a real website, demo, or client-facing experience."
+            />
+
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {uxGroups.map((item, index) => (
+                <AnimatedCard key={item.title} delay={index * 0.04}>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-50 text-sky-700">
+                      <Layers3 size={18} />
+                    </div>
+                    <h3 className="text-lg font-semibold">{item.title}</h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">{item.desc}</p>
+                </AnimatedCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section-shell pt-8">
+          <div className="container-shell">
+            <div className="glass-panel p-6 sm:p-8 lg:p-10">
+              <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <div>
+                  <div className="kicker">Conversion UX</div>
+                  <h2 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
+                    Ready to turn field execution into a controllable operating system?
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+                    The next version can add a real solution finder, AI-redrawn field visuals,
+                    sanitized dashboard screenshots, and deeper case study pages.
+                  </p>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="#services" className="btn-primary">Map a service</a>
+                    <a href="#ecosystem" className="btn-secondary">Review ecosystem</a>
+                  </div>
+                </div>
+
+                <div className="panel p-6">
+                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+                    Suggested next build
+                  </div>
+                  <div className="mt-5 space-y-3">
+                    {["Service Finder", "AI-redrawn field visuals", "Mobile app mockups", "Dashboard proof slots", "Case study deep-dive pages"].map((item) => (
+                      <div key={item} className="flex items-start gap-3 text-sm text-slate-700">
+                        <CheckCircle2 className="mt-0.5 text-emerald-600" size={17} />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur">
+      <div className="container-shell flex h-16 items-center justify-between gap-4">
+        <a href="#overview" className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950 text-white">
+            <Layers3 size={18} />
+          </div>
+          <div>
+            <div className="text-sm font-semibold">HubOne</div>
+            <div className="text-xs text-slate-500">Field-Driven Technology</div>
+          </div>
+        </a>
+        <nav className="hidden items-center gap-6 lg:flex">
+          <a className="text-sm font-semibold text-slate-600 hover:text-slate-950" href="#ecosystem">Ecosystem</a>
+          <a className="text-sm font-semibold text-slate-600 hover:text-slate-950" href="#services">Services</a>
+          <a className="text-sm font-semibold text-slate-600 hover:text-slate-950" href="#journeys">Journeys</a>
+          <a className="text-sm font-semibold text-slate-600 hover:text-slate-950" href="#ux">UX Groups</a>
+          <a className="btn-primary py-2" href="#contact">Discuss</a>
+        </nav>
+        <div className="lg:hidden">
+          <Menu size={22} />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function SectionTitle({ kicker, title, body }: { kicker: string; title: string; body: string }) {
+  return (
+    <div>
+      <div className="kicker">{kicker}</div>
+      <h2 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{body}</p>
+    </div>
+  );
+}
+
+function AnimatedCard({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.38, delay }}
+      className="panel p-6"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function HeroSystemVisual() {
+  return (
+    <div className="panel p-5">
+      <div className="mb-5 flex items-center justify-between">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+            Operating ecosystem
+          </div>
+          <div className="mt-2 text-lg font-semibold">HubOne Control Layer</div>
+        </div>
+        <span className="chip">Live operation</span>
+      </div>
+
+      <div className="space-y-3">
+        <StackItem icon={<Bot />} title="AI & Automation" text="AI checking, OCR, alerts, automation" />
+        <StackItem icon={<BarChart3 />} title="BI Superset / Power BI" text="Dashboards, reports, KPI visibility" />
+        <StackItem icon={<Database />} title="Data Warehouse" text="DWH, data marts, master data" />
+        <StackItem icon={<Users />} title="Workforce Systems" text="Recruitment, HRM, payroll, e-learning" />
+        <StackItem icon={<MapPinned />} title="Field Systems" text="Audit, merchandiser, POSM, sales, PG, activation" />
+      </div>
+
+      <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm leading-6 text-slate-600">
+        Future image slot: replace with AI-redrawn field execution visual, mobile app mockup, or sanitized dashboard screenshot.
+      </div>
+    </div>
+  );
+}
+
+function StackItem({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-white">
+        {icon}
+      </div>
+      <div>
+        <div className="text-sm font-semibold">{title}</div>
+        <div className="mt-1 text-sm leading-6 text-slate-600">{text}</div>
+      </div>
+    </div>
+  );
+}
+
+function ValueCard({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+  return (
+    <AnimatedCard>
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-700">
+        {icon}
+      </div>
+      <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{body}</p>
+    </AnimatedCard>
+  );
+}
+
+function InfoBox({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+      <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{title}</div>
+      <div className="mt-4 space-y-2">
+        {items.map((item) => (
+          <div key={item} className="flex items-start gap-2 text-sm leading-6 text-slate-700">
+            <CheckCircle2 className="mt-1 shrink-0 text-emerald-600" size={16} />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DashboardMock({ title, desc }: { title: string; desc: string }) {
+  return (
+    <AnimatedCard>
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Dashboard mockup</div>
+          <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+        </div>
+        <BarChart3 className="text-sky-700" size={22} />
+      </div>
+
+      <div className="mt-5 grid grid-cols-3 gap-3">
+        <div className="rounded-xl bg-slate-50 p-3">
+          <div className="text-xs text-slate-500">KPI</div>
+          <div className="mt-2 text-xl font-semibold">92%</div>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-3">
+          <div className="text-xs text-slate-500">Trend</div>
+          <div className="mt-2 text-xl font-semibold">+12%</div>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-3">
+          <div className="text-xs text-slate-500">Issue</div>
+          <div className="mt-2 text-xl font-semibold">24</div>
+        </div>
+      </div>
+
+      <p className="mt-5 text-sm leading-7 text-slate-600">{desc}</p>
+    </AnimatedCard>
+  );
+}

@@ -1,0 +1,11 @@
+{
+  "created_at": "20260509_230145",
+  "root": "D:\\HuboneSpecs",
+  "input_file": "D:\\HuboneSpecs\\tools\\change_input.txt",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "backed_up": true
+    }
+  ]
+}
